@@ -1,0 +1,144 @@
+{
+  "season": "2026-2027",
+  "source": "https://www.biathlonworld.com/calendar?CupLevel=1&EventId=BT2627SWRLCP01&SeasonId=2627",
+  "events": [
+    {
+      "id": "ibu-2026-11-26-0",
+      "name": "Individuel hommes 20 km",
+      "date": "2026-11-26",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-11-27-1",
+      "name": "Individuel femmes 15 km",
+      "date": "2026-11-27",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-11-28-2",
+      "name": "Relais mixte simple",
+      "date": "2026-11-28",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-11-28-3",
+      "name": "Relais mixte",
+      "date": "2026-11-28",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-11-29-4",
+      "name": "Sprint hommes 10 km",
+      "date": "2026-11-29",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-11-29-5",
+      "name": "Sprint femmes 7.5 km",
+      "date": "2026-11-29",
+      "start_local": null,
+      "status": "time_tbc"
+    },
+    {
+      "id": "ibu-2026-12-04-hochfilzen-sprint-f",
+      "name": "Sprint femmes",
+      "date": "2026-12-04",
+      "start_local": "2026-12-04T11:25+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-04-hochfilzen-sprint-h",
+      "name": "Sprint hommes",
+      "date": "2026-12-04",
+      "start_local": "2026-12-04T14:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-05-hochfilzen-poursuite-f",
+      "name": "Poursuite femmes",
+      "date": "2026-12-05",
+      "start_local": "2026-12-05T12:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-05-hochfilzen-poursuite-h",
+      "name": "Poursuite hommes",
+      "date": "2026-12-05",
+      "start_local": "2026-12-05T14:30+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-06-hochfilzen-relais-f",
+      "name": "Relais femmes",
+      "date": "2026-12-06",
+      "start_local": "2026-12-06T11:30+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-06-hochfilzen-relais-h",
+      "name": "Relais hommes",
+      "date": "2026-12-06",
+      "start_local": "2026-12-06T14:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-hochfilzen.at/competition-program.html"
+    },
+    {
+      "id": "ibu-2026-12-10-grand-bornand-sprint-f",
+      "name": "Sprint femmes",
+      "date": "2026-12-10",
+      "start_local": "2026-12-10T14:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    },
+    {
+      "id": "ibu-2026-12-11-grand-bornand-sprint-h",
+      "name": "Sprint hommes",
+      "date": "2026-12-11",
+      "start_local": "2026-12-11T14:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    },
+    {
+      "id": "ibu-2026-12-12-grand-bornand-poursuite-f",
+      "name": "Poursuite femmes",
+      "date": "2026-12-12",
+      "start_local": "2026-12-12T12:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    },
+    {
+      "id": "ibu-2026-12-12-grand-bornand-poursuite-h",
+      "name": "Poursuite hommes",
+      "date": "2026-12-12",
+      "start_local": "2026-12-12T14:45+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    },
+    {
+      "id": "ibu-2026-12-13-grand-bornand-mass-start-f",
+      "name": "Mass start femmes",
+      "date": "2026-12-13",
+      "start_local": "2026-12-13T12:15+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    },
+    {
+      "id": "ibu-2026-12-13-grand-bornand-mass-start-h",
+      "name": "Mass start hommes",
+      "date": "2026-12-13",
+      "start_local": "2026-12-13T14:45+01:00",
+      "status": "confirmed_manual",
+      "time_source": "https://www.biathlon-legrandbornand.com/infos-et-services/horaires/"
+    }
+  ]
+}
