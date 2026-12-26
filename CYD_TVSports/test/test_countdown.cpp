@@ -22,13 +22,18 @@ int main(){
   es[1].utc=parseISO("2026-12-27T13:30+01:00");strcpy(es[1].name,"PDC");
   es[2].date=parseDate("2026-12-28");
   Selection s=choose(es,3,now,parisDay(now));
-  char b[8];tiles(s,now,b);assert(!strcmp(b,"0010445"));
-  es[2].date=parseDate("2026-12-26");s=choose(es,3,now,parisDay(now));tiles(s,now,b);assert(!strcmp(b,"000----"));
+  char b[7];tiles(s,now,b);assert(!strcmp(b,"010445"));
+  es[2].date=parseDate("2026-12-26");s=choose(es,3,now,parisDay(now));tiles(s,now,b);assert(!strcmp(b,"00----"));
   es[2].date=parseDate("2026-12-27");s=choose(es,3,now,parisDay(now));assert(s.known);
   es[1].utc=now-1;es[2].endDate=parseDate("2026-12-30");es[2].date=parseDate("2026-12-23");
   s=choose(es,3,now,parisDay(now));assert(s.found&&!s.known&&s.days==0);
-  s=choose(es,3,parseISO("2027-01-01T00:00+01:00"),parseDate("2027-01-01"));tiles(s,now,b);assert(!strcmp(b,"-------"));
-  Selection a; a.found=true;a.known=true;a.utc=now+1;tiles(a,now,b);assert(!strcmp(b,"0000001"));
-  a.utc=now+53*86400+7*3600+4*60;tiles(a,now,b);assert(!strcmp(b,"0530704"));
+  s=choose(es,3,parseISO("2027-01-01T00:00+01:00"),parseDate("2027-01-01"));tiles(s,now,b);assert(!strcmp(b,"------"));
+  Selection a; a.found=true;a.known=true;a.utc=now+1;tiles(a,now,b);assert(!strcmp(b,"000001"));
+  a.utc=now+53*86400+7*3600+4*60;tiles(a,now,b);assert(!strcmp(b,"530704"));
+  a.utc=now+99LL*86400+23*3600+59*60;tiles(a,now,b);assert(!strcmp(b,"992359"));
+  a.utc=now+100LL*86400;tiles(a,now,b);assert(!strcmp(b,"99----"));
+  assert(daysRemaining(a,now)==100);
+  a.known=false;a.days=125;tiles(a,now,b);assert(!strcmp(b,"99----"));assert(daysRemaining(a,now)==125);
+  a.days=42;tiles(a,now,b);assert(!strcmp(b,"42----"));
   puts("All countdown tests passed.");
 }

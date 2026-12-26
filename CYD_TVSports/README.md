@@ -1,22 +1,27 @@
-# TVSports · CYD flipboard v0.1
+# TVSports · CYD flipboard v0.2
 
 Trois comptes à rebours simultanés sur le CYD 2,8 pouces 320 × 240, avec un affichage rétro de type split-flap (panneaux à clapets).
 
 ```text
- TVSPORTS                         12:45
-                   JOURS    H    MIN
- DARTS             0 0 1   0 4   4 5
+ TVSPORTS                       ● 12:45
+                   JOURS      H      MIN
+ DARTS             0 1       0 4     4 5
  PDC WM 13:30
 
- BIATHLON          0 0 6   1 2   0 8
+ BIATHLON          0 6       1 2     0 8
  Sprint H Pokljuka
 
- NASCAR            0 5 3   0 7   0 4
+ NASCAR            5 3       0 7     0 4
  Daytona
  GitHub OK | MAJ il y a 0 min
 ```
 
 *Exemple visuel fictif : les vrais nombres dépendent de l'heure courante et de tes JSON.*
+
+## Nouveautés v0.2
+- Deux chiffres pour chaque groupe : JJ / HH / MM, avec un espacement plus large.
+- Pour un délai supérieur à 99 jours, les clapets affichent 99 / -- / -- et la ligne de description affiche le nombre total de jours.
+- Voyant de connexion à côté de l'heure : rouge si le Wi-Fi est hors ligne (ou en mode démo, sans connexion), jaune pendant la tentative de connexion (20 secondes) ou en attente de l'heure/des données GitHub, vert quand Wi-Fi, NTP et GitHub sont prêts. Un voyant jaune peut aussi signaler une erreur de téléchargement malgré le Wi-Fi connecté.
 
 ## Installation avec VS Code + PlatformIO
 
@@ -52,7 +57,7 @@ Si ton écran fonctionne seulement avec ILI9341, remplace `-D CYD_ST7789=1` par 
 - La première épreuve future de chaque sport est sélectionnée, toutes les autres restent disponibles en RAM. Après l'heure de départ, le prochain événement prend sa place.
 - Les minutes sont arrondies au supérieur ; dès qu'un chiffre change, seulement son clapet est animé. Aucun rafraîchissement intégral à chaque seconde. Le téléchargement est exécuté dans une tâche séparée.
 - Une date connue sans heure affiche les jours calendaires et des tirets pour les heures et minutes. Pas de départ inventé. Quand le jour arrive, le compteur indique 000 jours et « HEURE TBC » tant que l'heure n'est pas renseignée. Les événements sans heure sur plusieurs jours restent visibles jusqu'à la fin annoncée.
-- Une coupure Wi-Fi ne supprime pas le calendrier en RAM : le CYD continue à décompter si l'heure a été synchronisée. Après redémarrage hors ligne, il doit retrouver Internet. La v0.1 n'a pas encore de stockage flash des événements.
+- Une coupure Wi-Fi ne supprime pas le calendrier en RAM : le CYD continue à décompter si l'heure a été synchronisée. Après redémarrage hors ligne, il doit retrouver Internet. La v0.2 n'a pas encore de stockage flash des événements.
 - Les horaires sont des heures de **départ de compétition**, et non nécessairement des heures exactes de début d'émission TV.
 
 ### Sources
@@ -81,4 +86,4 @@ g++ -std=c++11 test/test_countdown.cpp -o /tmp/cyd_test
 ```
 Tests : comparaison exacte des timestamps des trois fichiers actuels ; changement de jour américain → français ; changements d'heure, heures manquantes, événement passé et arrondi positif.
 
-**Statut v0.1 :** tests unitaires locaux du cœur C++ effectués. Compilation ESP32 et fonctionnement du contrôleur, couleur, animation et réseau à valider sur ton matériel. Touch, son de clapet, stockage flash, OTA et gestion de luminosité nocturne sont prévus pour une éventuelle v0.2.
+**Statut v0.2 :** tests unitaires locaux du cœur C++ effectués. Compilation ESP32 et fonctionnement du contrôleur, couleur, animation et réseau à valider sur ton matériel. Touch, son de clapet, stockage flash, OTA et gestion de luminosité nocturne sont prévus pour une version ultérieure.

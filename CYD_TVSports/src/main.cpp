@@ -34,7 +34,9 @@ static bool lastNetworkOK=false;
 static constexpr uint16_t BG=0x0841, ROW=0x10A3, TOP=0x2965, BOTTOM=0x18C3,
     EDGE=0x4A49, WHITE=0xF7BE, MUTED=0x9D15, SHADOW=0x0000;
 static const uint16_t accents[]={0xFDE0,0x6E9F,0xFB2B};
-static const int X[]={107,134,161,193,220,252,279};
+static constexpr int TILE_COUNT=6;
+// Three 52-pixel pairs, separated by 22-pixel gaps.
+static const int X[TILE_COUNT]={110,137,184,211,258,285};
 static constexpr int H=38,W=25,HINGE=19;
 static int rowY(int r) {return 28+66*r;}
 static int tileY(int r){return rowY(r)+13;}
@@ -47,7 +49,7 @@ static const uint8_t digit[11][7]={
   {0,0,0,31,0,0,0}
 };
 struct TileState {char shown='-',target='-';uint32_t starts=0;bool moving=false;};
-static TileState states[SPORTS][7];
+static TileState states[SPORTS][TILE_COUNT];
 static char rowDescriptions[SPORTS][51] = {};
 static char footerLast[51]={}, clockLast[12]={};
 
@@ -87,7 +89,7 @@ static void renderTile(int r,int c,char oldChar,char nextChar,unsigned frame) {
   tile.pushSprite(X[c],tileY(r));
 }
 static void setTiles(int r,const char* next,uint32_t now) {
-  for(int c=0;c<7;++c){
+  for(int c=0;c<TILE_COUNT;++c){
     TileState& s=states[r][c];
     if(next[c]==s.target) continue;
     if(s.moving) s.shown=s.target;
@@ -95,7 +97,7 @@ static void setTiles(int r,const char* next,uint32_t now) {
   }
 }
 static void animate(uint32_t now) {
-  for(int r=0;r<3;++r) for(int c=0;c<7;++c) {
+  for(int r=0;r<3;++r) for(int c=0;c<TILE_COUNT;++c) {
     TileState& s=states[r][c];if(!s.moving || (int32_t)(now-s.starts)<0) continue;
     unsigned f=(now-s.starts)/28;
     renderTile(r,c,s.shown,s.target,f);
@@ -115,10 +117,10 @@ static void layout() {
     lcd.fillRoundRect(4,y,312,64,5,ROW);
     lcd.fillRect(4,y+9,3,40,accents[r]);
     textAt(10,y+24,labels[r],accents[r],ROW,2);
-    textAt(126,y+3,"JOURS",MUTED,ROW);
-    textAt(202,y+3,"H",MUTED,ROW);
-    textAt(265,y+3,"MIN",MUTED,ROW);
-    for(int c=0;c<7;++c)renderTile(r,c,'-','-',12);
+    textAt(121,y+3,"JOURS",MUTED,ROW);
+    textAt(207,y+3,"H",MUTED,ROW);
+    textAt(275,y+3,"MIN",MUTED,ROW);
+    for(int c=0;c<TILE_COUNT;++c)renderTile(r,c,'-','-',12);
     setDescription(r,"En attente du calendrier...");
   }
 }
@@ -133,9 +135,29 @@ static void headerClock(int64_t now,bool valid) {
   if(valid){time_t t=(time_t)now;struct tm tm={};localtime_r(&t,&tm);snprintf(b,sizeof(b),"%02d:%02d",tm.tm_hour,tm.tm_min);}
   if(strcmp(clockLast,b)){
     snprintf(clockLast,sizeof(clockLast),"%s",b);
-    lcd.fillRect(234,4,84,20,BG);
+    lcd.fillRect(248,4,70,20,BG);
     textAt(250,4,b,MUTED,BG,2);
   }
+}
+// Connection light beside the clock; paint only when the status changes.
+static void connectionDot(uint32_t ms,bool clockValid,bool dataOK,bool downloading) {
+  constexpr uint16_t RED=0xF800, YELLOW=0xFFE0, GREEN=0x07E0;
+  static uint16_t lastColor=0;
+  static bool searching=false;
+  static uint32_t searchStarted=0;
+  uint16_t color=RED;
+  if(!TVSPORTS_DEMO && *WIFI_SSID && workerStarted) {
+    if(WiFi.status()==WL_CONNECTED) {
+      searching=false;
+      color=clockValid && dataOK && !downloading ? GREEN : YELLOW;
+    } else {
+      if(!searching){searching=true;searchStarted=ms;}
+      color=(ms-searchStarted<20000UL)?YELLOW:RED;
+    }
+  }
+  if(color==lastColor)return;
+  lastColor=color;
+  lcd.fillCircle(235,12,5,color);
 }
 // Compact Latin UTF-8 titles for the small built-in bitmap font.
 static void asciiName(char* dest,size_t size,const char* src) {
@@ -259,16 +281,18 @@ static void refreshScreen(uint32_t ms) {
     xSemaphoreGive(lock);
   }
   for(int r=0;r<3;r++){
-    char t[8];Countdown::tiles(picks[r],now,t);setTiles(r,t,ms);
+    char t[TILE_COUNT+1];Countdown::tiles(picks[r],now,t);setTiles(r,t,ms);
     char desc[51];
     if(!valid)snprintf(desc,sizeof(desc),"Synchronisation de l'heure...");
     else if(!loaded[r])snprintf(desc,sizeof(desc),"Calendrier en attente");
     else if(!picks[r].found)snprintf(desc,sizeof(desc),"Aucun prochain evenement");
+    else if(Countdown::daysRemaining(picks[r],now)>99)snprintf(desc,sizeof(desc),"%ld JOURS | %.32s",(long)Countdown::daysRemaining(picks[r],now),picks[r].name);
     else if(picks[r].known)snprintf(desc,sizeof(desc),"%.49s",picks[r].name);
     else if(picks[r].days==0)snprintf(desc,sizeof(desc),"%.25s | AUJ. HEURE TBC",picks[r].name);
     else snprintf(desc,sizeof(desc),"%.26s | HEURE A CONF.",picks[r].name);
     setDescription(r,desc);
   }
+  connectionDot(ms,valid,ok,busy);
   if(TVSPORTS_DEMO)footer("DEMO 10x  |  Donnees fictives");
   else if(!*WIFI_SSID)footer("Configurer include/secrets.h");
   else if(!workerStarted)footer("Erreur: redemarrer le CYD");

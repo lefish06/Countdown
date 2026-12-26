@@ -107,17 +107,22 @@ inline Selection choose(const Event* events,size_t n,int64_t now,int32_t today) 
   }
   return out;
 }
-inline void tiles(const Selection& e,int64_t now,char out[8]) {
-  if(!e.found) { memcpy(out,"-------",8); return; }
-  if(!e.known) {
-    unsigned d=e.days<0?0:e.days>999?999:(unsigned)e.days;
-    snprintf(out,8,"%03u----",d); return;
-  }
-  // Round up to the displayed minute, avoiding 00:00 a minute before start.
-  int64_t mins=e.utc>now?(e.utc-now+59)/60:0;
-  unsigned days=(unsigned)(mins/1440);
+inline int64_t remainingMinutes(const Selection& e,int64_t now) {
+  return e.utc>now?(e.utc-now+59)/60:0;
+}
+inline int64_t daysRemaining(const Selection& e,int64_t now) {
+  if(!e.found)return 0;
+  return e.known?remainingMinutes(e,now)/1440:(e.days>0?e.days:0);
+}
+inline void tiles(const Selection& e,int64_t now,char out[7]) {
+  if(!e.found){memcpy(out,"------",7);return;}
+  const int64_t dayCount=daysRemaining(e,now);
+  // Larger values are explicitly described under the row, rather than wrapping.
+  if(dayCount>99){memcpy(out,"99----",7);return;}
+  unsigned days=(unsigned)dayCount;
+  if(!e.known){snprintf(out,7,"%02u----",days);return;}
+  const int64_t mins=remainingMinutes(e,now);
   unsigned hours=(unsigned)(mins/60%24), minutes=(unsigned)(mins%60);
-  if(days>999) { days=999; hours=23; minutes=59; }
-  snprintf(out,8,"%03u%02u%02u",days,hours,minutes);
+  snprintf(out,7,"%02u%02u%02u",days,hours,minutes);
 }
 } // namespace Countdown
